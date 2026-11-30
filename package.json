@@ -14,7 +14,8 @@
     "test:android": "node scripts/run-android.mjs test",
     "android:doctor": "node scripts/run-android.mjs doctor",
     "android:inspect": "node scripts/run-android.mjs inspect",
-    "android:codegen": "node scripts/run-android.mjs codegen"
+    "android:codegen": "node scripts/run-android.mjs codegen",
+    "metrics": "node scripts/usage-metrics.mjs"
   },
   "keywords": [],
   "author": "",

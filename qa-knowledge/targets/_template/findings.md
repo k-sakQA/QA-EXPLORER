@@ -41,7 +41,7 @@ ID形式: `F-YYYYMMDD-NN` / `H-YYYYMMDD-NN` / `P-YYYYMMDD-NN` (同日内の通�
 - Fact: (観察した事実を1-2行で)
 - Bug Link: (バグの場合は reports/<target>/bugs/ のパス)
 - Related: (関連する Finding / Hypothesis ID)
-- Needs-Human: (仕様かバグか人間の判断が必要なら Yes + 質問を1行で。不要なら省略)
+- Needs-Human: (人間の判断が必要なら `Yes [仕様]` か `Yes [原因]` + 質問を1行で。不要なら省略)
 
 -->
 
