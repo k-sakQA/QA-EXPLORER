@@ -60,6 +60,15 @@ node scripts/clean-artifacts.mjs           # 古いものを消す(--dry-run で
 sh scripts/install-artifact-cleaner.sh     # macOS: 毎日 12:00 に自動で消す
 ```
 
+### 利用状況の集計（組織で展開する場合・任意）
+
+指定した期間のセッション数などを手元の記録から数え、ダウンロードフォルダに `QA-EXPLORER_metric.md` を書き出します。
+**送信機能はなく、実行したときだけ動きます。** 対象の名前・URL・Finding の本文は出力しません。
+指標の定義と、読むファイル・読まないファイルは [docs/usage-metrics.md](docs/usage-metrics.md) にあります。
+```bash
+npm run metrics -- --from=2026-11-01 --to=2026-11-30
+```
+
 ### 実行コマンド
 
 Claude Code、または VS Code チャット(**Agent モード**)で以下を入力して探索を開始します。
@@ -258,7 +267,8 @@ qa-explorer/
 └─ scripts/
    ├─ run-android.mjs                   # Mobilewright を呼ぶ唯一の入口 (npm run test:android など)
    ├─ android-device-state.mjs          # 端末設定の記録と復元
-   └─ guard-android.mjs                 # Android まわりの操作を止める・承認を求めるフック
+   ├─ guard-android.mjs                 # Android まわりの操作を止める・承認を求めるフック
+   └─ usage-metrics.mjs                 # 利用状況の集計 (npm run metrics)
 ```
 
 エージェントの手順は `.github/agents/*.agent.md`、記録ルールは

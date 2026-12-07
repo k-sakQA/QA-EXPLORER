@@ -20,6 +20,7 @@ Focus: `<テスト意図>`
 <!-- セッションごとに以下のセクションをコピーして追記
 
 ## Session YYYY-MM-DD (#N)
+- 開始: YYYY-MM-DD HH:MM
 
 ### Session Start Checklist
 - [ ] findings.md を全件読んだ
@@ -43,6 +44,8 @@ Focus: `<テスト意図>`
 - 検出バグ:
 - 新規 Finding / Hypothesis:
 - Open Hypothesis 残 / Planned Probe 残:
+- 終了: YYYY-MM-DD HH:MM
+- 成果: バグ N / 確かめた仮説 N / 仕様の不明点 N
 
 ### 次セッションへの申し送り
 - 

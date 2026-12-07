@@ -35,6 +35,9 @@ reports/<target-slug>/
 3. Open な Hypothesis / Planned な Probe を把握
 4. `session-log.md` に `## Session YYYY-MM-DD (#N)` を追加し、狙う観点・Probe を記録
    (N は既存の最大 Session 番号 +1。session-log は末尾の直近セッションだけ読めばよい)
+5. 見出しの直下に `- 開始: YYYY-MM-DD HH:MM` を書く。時刻は推測せず、
+   `node -e "console.log(new Date().toLocaleString('sv-SE').slice(0,16))"` で取る
+   (利用状況の集計 `npm run metrics` が使う。書式を変えると数えられない)
 
 ## 探索中 (必須)
 
@@ -43,8 +46,10 @@ reports/<target-slug>/
   2. `findings.md` に `F-YYYYMMDD-NN` を登録 (Source: Bug, Bug Link 記載)
   3. 既存 Hypothesis と関連があれば Related 欄で紐付け
 - **バグ未満の気づき**も Finding として記録 (Source: Observation)。
-  仕様かバグか人間の判断が必要なものには `Needs-Human: Yes` を付け、
-  聞きたいことを1行の質問形式で書く (HTMLレポートの「人間に依頼」欄に転記される)
+  仕様かバグか人間の判断が必要なものには `Needs-Human: Yes [仕様]` を付け、
+  聞きたいことを1行の質問形式で書く (HTMLレポートの「人間に依頼」欄に転記される)。
+  原因を特定できず人間の判断を仰ぐもの(下の「障害解析の鉄則」)は `Needs-Human: Yes [原因]` とする。
+  種別は利用状況の集計で「見つかった仕様の不明点」だけを数えるために使う
 - **Hypothesis 生成**: 2件以上の Finding で以下のいずれかが共通したら
   `H-YYYYMMDD-NN` を登録 (Born from に根拠 Finding を列挙):
   - 原因領域 (状態管理 / バリデーション / フォーカス制御 / 表示 / 計算 等)
@@ -77,7 +82,7 @@ reports/<target-slug>/
    ブラウザプロセスの異常終了ログ、ネットワークエラー、他のテスト・過去セッションでの再現性など。
    「後から出た二次的なエラーメッセージの文言」だけを証拠にしない。
 4. 上記3点を`findings.md`に書き出してから結論を出す。独立した証拠が薄い場合は
-   `Needs-Human: Yes`にして人間の判断を仰ぐか、「原因未特定、要再調査」と正直に書く。
+   `Needs-Human: Yes [原因]`にして人間の判断を仰ぐか、「原因未特定、要再調査」と正直に書く。
    自テストコードの不備(セレクタ誤り等)である可能性を常に最初に疑う。
 
 **具体例**: 外部決済サービスの埋め込みフォーム(iframe)を含む購入テストが、3回連続で
@@ -97,7 +102,11 @@ Playwright がタイムアウト後にテストを強制終了した**結果**�
 3. `coverage.md` の状態欄を最新化
 4. Session Summary に消化観点・検出バグ・新規 Finding/Hypothesis 数・
    Open Hypothesis / Planned Probe の残数を記録
-5. 「次セッションへの申し送り」を 1-3 行で書く
+5. Session Summary に次の2行を、この書式のまま書く(利用状況の集計 `npm run metrics` が使う)
+   - `- 終了: YYYY-MM-DD HH:MM` — 時刻は開始時と同じコマンドで取る
+   - `- 成果: バグ N / 確かめた仮説 N / 仕様の不明点 N` — このセッションで起票したバグ、
+     Confirmed にした Hypothesis、`Needs-Human: Yes [仕様]` を付けた Finding の数。無ければ 0
+6. 「次セッションへの申し送り」を 1-3 行で書く
 
 ## coverage.md の状態定義
 
