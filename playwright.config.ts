@@ -6,8 +6,9 @@ const AUTH_FILE = path.resolve(__dirname, 'storage', process.env.QA_AUTH_FILE ??
 
 export default defineConfig({
   testDir: './tests/generated',
-  /* Android の spec は Mobilewright で実行する(npm run test:android)。こちらで拾うと端末なしで落ちる */
-  testIgnore: '**/android/**',
+  /* Android の spec は npm run test:android(Mobilewright)/ test:android-web(端末の Chrome)で実行する。
+     こちらで拾うと端末なしで落ちる */
+  testIgnore: ['**/android/**', '**/android-web/**'],
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
   retries: 0,

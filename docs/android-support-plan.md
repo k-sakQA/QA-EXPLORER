@@ -14,6 +14,7 @@
 
 PC に USB でつないだ Android 端末の**ネイティブアプリ**を、Web 版と同じ28観点・同じナレッジ蓄積ループで
 自律的に探索テストできるようにする。Android の Web ブラウザ(Chrome)は対象外。
+(2026-12-15 追記: Chrome は別の入口 `/explore-android-web` で扱うことにした。仕組みは [android-web.md](android-web.md))
 
 Web 版との違いは「目と手」と「再生器」だけで、脳にあたる部分はそのまま使う。
 

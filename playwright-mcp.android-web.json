@@ -1,0 +1,7 @@
+{
+  "browser": {
+    "cdpEndpoint": "http://127.0.0.1:9322",
+    "isolated": true,
+    "contextOptions": { "viewport": null }
+  }
+}

@@ -15,7 +15,10 @@
     "android:doctor": "node scripts/run-android.mjs doctor",
     "android:inspect": "node scripts/run-android.mjs inspect",
     "android:codegen": "node scripts/run-android.mjs codegen",
-    "metrics": "node scripts/usage-metrics.mjs"
+    "metrics": "node scripts/usage-metrics.mjs",
+    "test:android-web": "node scripts/android-web.mjs test",
+    "android-web:connect": "node scripts/android-web.mjs connect",
+    "android-web:disconnect": "node scripts/android-web.mjs disconnect"
   },
   "keywords": [],
   "author": "",

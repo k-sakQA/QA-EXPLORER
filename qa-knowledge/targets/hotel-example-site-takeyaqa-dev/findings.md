@@ -395,6 +395,7 @@ ID形式: `F-YYYYMMDD-NN` / `H-YYYYMMDD-NN` / `P-YYYYMMDD-NN` (同日内の通�
 - Needs-Human: Yes — 普段使いのブラウザで「確認画面→戻る→進む」と「確認画面→戻る」(予約フォームの入力が残るか)を確かめてほしい(MT-20261021-02)。過去の「戻ると入力が消える」系のバグ(F-20260422-01/07, F-20260424-05)も同じく Playwright 環境だけで起きている可能性がある
 - Bug Link: -
 - Related: H-20261021-01, P-20261021-01, F-20260422-01, F-20260422-07, F-20260424-05
+- 追記 (2026-12-15): Android 端末の Chrome(bfcache 有効)で確認。戻ると入力は全部残り、戻る→進むでも確認画面が表示された → android-web-hotel-example-site-takeyaqa-dev の F-20261215-01。Safari / iPhone は未確認
 
 ### F-20261021-07
 - Date: 2026-10-21
