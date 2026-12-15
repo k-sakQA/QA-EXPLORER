@@ -29,6 +29,8 @@ tests/generated/
   *.spec.ts                  # Playwright spec (Web)
   android/<target-slug>/
     *.android.spec.ts        # Mobilewright spec (Android ネイティブアプリ。対象ごとにフォルダを分けている)
+  android-web/<target-slug>/
+    *.android-web.spec.ts    # Playwright spec (Android 端末の Chrome。対象ごとにフォルダを分けている)
 ```
 
 `<target-slug>` は対象URLのホスト名から生成された短い識別子（例: `hotel-example-site-takeyaqa-dev`)。複数の対象が並ぶこともある。
@@ -57,7 +59,7 @@ target-slug ごとに、以下を読み取る。**ファイルが無い場合は
 | `reports/<slug>/coverage.md` | 観点表(No, 観点, 優先度, 状態, 備考) |
 | `reports/<slug>/session-log.md` | Iteration ごとのテスト記録、次セッションへの申し送り |
 | `reports/<slug>/commentary/session-*.html` | id="commentary-data" の JSON を取り出し、`session`・`date`・`status`、`kind` 付きの行の `headline`・`refs`・`chapter` を読む(追体験カードと「▶」リンク用)。**本文(`text`)はレポートに転記しない** |
-| `tests/generated/*.spec.ts`(target-slug が `android-` で始まる対象は `tests/generated/android/<slug>/*.android.spec.ts`) | spec のコメント(/** ~ */)から「狙うバグ」「手順」を補完 |
+| `tests/generated/*.spec.ts`(target-slug が `android-web-` で始まる対象は `tests/generated/android-web/<slug>/*.android-web.spec.ts`、それ以外で `android-` で始まる対象は `tests/generated/android/<slug>/*.android.spec.ts`) | spec のコメント(/** ~ */)から「狙うバグ」「手順」を補完 |
 
 ### Step 2.5: 実況を用意する
 

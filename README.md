@@ -124,6 +124,19 @@ PC に USB でつないだ Android 端末のアプリを、Web 版と同じ28観
 adb と端末の準備が別に要ります。準備の手順とコマンドの一覧は [docs/android-setup.md](docs/android-setup.md)、
 なぜこの作りにしたかは [docs/android-support-plan.md](docs/android-support-plan.md) を参照してください。
 
+**Android 端末の Chrome での Web の自律探索(Claude Code のみ):**
+```
+/explore-android-web url=<対象URL> intent=<意図> [device=<端末ID>]
+# 例: /explore-android-web url=https://hotel-example-site.takeyaqa.dev/ja/ intent=スマホ幅での予約フォーム
+```
+PC に USB でつないだ Android 端末の Chrome に CDP でつなぎ、PC の Web 版と同じ Playwright で探索・再実行します
+(`npm run test:android-web -- <target-slug>`)。普段使いの Chrome でも、操作は普段のタブ・Cookie と切り離した
+分離コンテキストの中だけで行います。仕組みと準備は [docs/android-web.md](docs/android-web.md) を参照してください。
+
+Android の2つの探索は、`allow-apps=<パッケージ名[:handoff|observe|operate]>,...` を付けると、決済・外部認証などの
+外部アプリへ出て戻る流れも扱えます(指定が無ければ従来どおり)。外部アプリの区間は既定で人が操作し、
+許可した範囲を超える撮影・操作はフックが止めます。設計と実機での確認結果は [docs/app-transition-plan.md](docs/app-transition-plan.md) を参照してください。
+
 **AIテスト実況(Claude Code のみ):**
 ```
 /commentary [target=<target-slug>] [session=<#N | latest>]
@@ -226,6 +239,7 @@ qa-explorer/
 │  ├─ risk-design.md                    # /risk-design で起動 (前段)
 │  ├─ explore.md                        # /explore で起動 (Claude Code)
 │  ├─ explore-android.md                # /explore-android で起動 (Claude Code・Android)
+│  ├─ explore-android-web.md            # /explore-android-web で起動 (Claude Code・Android の Chrome)
 │  ├─ run-cases.md                      # /run-cases で起動 (Claude Code)
 │  ├─ commentary.md                     # /commentary で起動 (AIテスト実況)
 │  └─ qa-explorer-report.md             # /qa-explorer-report で起動
@@ -261,13 +275,21 @@ qa-explorer/
 │     ├─ commentary/                    # AIテスト実況 (/commentary が書き出す HTML)
 │     └─ bugs/                          # GitHub Issue 形式のバグレポート
 ├─ tests/generated/                     # エージェントが生成する Playwright spec
-│  └─ android/<target-slug>/            # Android 版の Mobilewright spec (対象ごと)
+│  ├─ android/<target-slug>/            # Android 版の Mobilewright spec (対象ごと)
+│  └─ android-web/<target-slug>/        # Android の Chrome 版の Playwright spec (対象ごと)
+├─ tests/support/android-web.ts         # Android の Chrome につなぐフィクスチャ (分離コンテキスト)
 ├─ .claude/agents/qa-explorer-android.md # Android 版の探索手順 (Web 版との差分)
+├─ .claude/agents/qa-explorer-android-web.md # Android の Chrome 版の探索手順 (Web 版との差分)
 ├─ .claude/agents/qa-commentator.md     # AIテスト実況の手順 (記録を読むだけ)
 ├─ mobilewright.config.ts               # Android 版の spec の実行設定
+├─ playwright.android-web.config.ts     # Android の Chrome 版の spec の実行設定
+├─ playwright-mcp.android-web.json      # Android の Chrome につなぐ Playwright MCP の設定
 └─ scripts/
    ├─ run-android.mjs                   # Mobilewright を呼ぶ唯一の入口 (npm run test:android など)
    ├─ android-device-state.mjs          # 端末設定の記録と復元
+   ├─ android-web.mjs                   # 端末の Chrome につなぐ入口 (npm run android-web:connect / test:android-web)
+   ├─ android-transition.mjs            # 外部アプリへの遷移の許可リスト (allow-apps=) の記録と削除
+   ├─ android-transition-policy.mjs     # 許可リストと前面のアプリから、mobile-mcp の操作を止めるかの判定
    ├─ guard-android.mjs                 # Android まわりの操作を止める・承認を求めるフック
    └─ usage-metrics.mjs                 # 利用状況の集計 (npm run metrics)
 ```

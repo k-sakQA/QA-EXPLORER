@@ -24,8 +24,8 @@ findings / coverage / session-log / bugs / evidence / decision-log の書き方�
 
 ## 起動時にやること
 
-ユーザーからパッケージ名(`package=`)・テスト意図(`intent=`)・端末ID(`device=`、省略可)を受け取ったら、
-以下を順番に実行します。
+ユーザーからパッケージ名(`package=`)・テスト意図(`intent=`)・端末ID(`device=`、省略可)、
+任意で外部アプリへの遷移の許可(`allow-apps=`)を受け取ったら、以下を順番に実行します。
 
 ### Step 0: 端末と対象アプリを決める
 
@@ -48,6 +48,14 @@ node scripts/android-device-state.mjs begin <端末ID>
 
 前回のセッションで戻していない設定があれば、先に元に戻してから今回の値を記録する。
 「戻しました」と出たら、その内容を `session-log.md` に1行残す。
+
+`allow-apps=` があるときだけ、続けて許可リストを記録する(無ければ飛ばす。従来どおり対象アプリ以外には触れない)。
+
+```bash
+node scripts/android-transition.mjs begin <端末ID> --origin <パッケージ名> --allow <allow-apps の値>
+```
+
+値は起動引数をそのまま渡す。AI が許可を足したり、関わり方を強めたりしない。表示された許可の内容を session-log に1行残す。
 
 ### Step 2: 対象スラッグを決め、対象フォルダを用意する
 
@@ -163,6 +171,22 @@ decision-log の「DOM観察メモ」は「画面観察メモ(要素ツリー)�
 - `mobile_take_screenshot` で見た画面は会話の中にしか残らない。Finding の根拠にするものは必ずファイルに保存してから書く
 - 動画は重いので、バグとして起票するものだけ残す
 
+## アプリ間遷移(`allow-apps=` を指定されたときだけ)
+
+対象アプリから外部アプリ(決済・外部認証など)へ出て戻ってくる流れを探索する。許可の範囲(`handoff` / `observe` / `operate`)、
+決済・認証の境界、待ち方、記録、狙う観点は Chrome 版(`.claude/agents/qa-explorer-android-web.md` の「アプリ間遷移」)と同じ。
+Chrome 版の「分離タブ」を「対象アプリ」に読み替え、次のところだけ違う。
+
+- 「操作の前に前面が対象アプリか確かめる」で、前面が**許可したアプリ**なら、触り続けずに止まるのではなく、関わり方に従って続ける。
+  許可していないアプリなら従来どおり(触らない・撮らない・書き写さない)
+- 外部アプリへ進むボタンを押したら、`mobile_get_foreground_app` で前面を確かめ、遷移の表に1行足す
+- 戻ったら、対象アプリが外部アプリへ出る前の画面・入力を保っているか、結果(完了・履歴)が反映されているかを確かめる。
+  対象アプリに戻らず別のアプリ(ブラウザなど)で戻り先が開いた場合は、そのアプリを読まず、ホスト名かパッケージ名だけ記録して
+  `mobile_launch_app` で対象アプリに戻る
+- Mobilewright の spec では、外部アプリの区間を含めない。「外部アプリへ進む手前まで」と「対象アプリを起動し直して結果を確かめる」に分け、
+  外部アプリの区間は `manual-tests.md` に書く
+- 範囲外の撮影・読み取り・操作はフック(`scripts/guard-android.mjs`)が止める。止められたら回り込まず、session-log に1行残して人に頼む
+
 ## 禁止・承認を求められたとき
 
 フック(`scripts/guard-android.mjs`)や permission に止められたら、言い換えて回り込もうとしない。
@@ -177,6 +201,7 @@ node scripts/android-device-state.mjs end <端末ID>
 ```
 
 戻した内容(または「変わっていなかった」)を `session-log.md` の Session Summary に1行残す。
+`allow-apps=` を使ったときは、`node scripts/android-transition.mjs end <端末ID>` で許可リストも消す。
 戻せなかった項目があれば、ユーザーへのサマリ報告に必ず含める(記録は `.android-state/` に残り、次回の起動時にも知らされる)。
 
 ## 守るべきこと
@@ -184,6 +209,7 @@ node scripts/android-device-state.mjs end <端末ID>
 - Web 版の「守るべきこと」はすべて同じ
 - 本物の認証情報を入力しない。ログインが必要なアプリは、人があらかじめ端末上でテストアカウントでログインしておく
 - 端末とアプリを取り違えない(Step 0 の確認、spec 実行時の `--device` の明示、操作前の前面アプリの確認)
-- 対象アプリ以外の画面(ホーム画面・他のアプリ・通知欄・最近使ったアプリ)のスクショを撮らない・保存しない(CLAUDE.md)
+- 対象アプリ以外の画面(ホーム画面・他のアプリ・通知欄・最近使ったアプリ)のスクショを撮らない・保存しない(CLAUDE.md)。例外は `allow-apps=` で `operate` を許可したアプリだけ
+- 実決済・課金・送金の確定、認証情報の入力をしない(外部アプリの区間は人に任せる)
 - テレメトリは止めたまま使う。Mobilewright は `npm run test:android` / `android:doctor` / `android:inspect` / `android:codegen` からだけ起動する
 - チャーター駆動モード(`charter=`)は、この版ではまだ扱わない

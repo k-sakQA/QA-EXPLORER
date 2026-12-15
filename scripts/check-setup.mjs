@@ -13,7 +13,7 @@
  *   5. Playwright MCP が使う Google Chrome があるか (警告のみ)
  *   6. Android 版: .mcp.json の mobile-mcp でテレメトリが止まっているか
  *   7. Android 版: Node.js が Mobilewright の要件 (22.12 以上) を満たすか (警告のみ。Web 版は動く)
- *   8. Android 版: 前回のセッションで戻していない端末設定の記録 (.android-state/) が残っていないか (警告のみ)
+ *   8. Android 版: 前回のセッションで戻していない端末設定の記録・アプリ間遷移の許可リスト (.android-state/) が残っていないか (警告のみ)
  *
  * Android 版の JDK・Android SDK・端末の確認はここではしない (npm run android:doctor に任せる)。
  * Web 版だけを使う人に、毎回 Android の不足を知らせないため。
@@ -215,6 +215,17 @@ function check() {
       if (!s?.serial) continue;
       warnings.push(`端末 ${s.serial} の設定が ${s.savedAt} の記録から戻っていません (前回のセッションが途中で終わった可能性)`);
       commands.push(`端末 ${s.serial} をつないで node scripts/android-device-state.mjs end ${s.serial}`);
+    }
+  }
+  // アプリ間遷移の許可リスト。残っていても危なくはない(残っている間はフックが止める方に働く)が、
+  // 次のセッションで意図しない許可が効き続けないよう知らせる
+  const transitionDir = path.join(stateDir, 'transitions');
+  if (fs.existsSync(transitionDir)) {
+    for (const f of fs.readdirSync(transitionDir).filter((n) => n.endsWith('.json'))) {
+      const s = readJson(path.join(transitionDir, f));
+      if (!s?.serial) continue;
+      warnings.push(`端末 ${s.serial} のアプリ間遷移の許可リスト (${s.startedAt} から) が残っています (前回のセッションが途中で終わった可能性)`);
+      commands.push(`node scripts/android-transition.mjs end ${s.serial}`);
     }
   }
 

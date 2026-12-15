@@ -28,14 +28,17 @@ config/
 # 顧客固有のテストデータを含む skill (公開しない)
 .github/skills/report-translator/
 
-# 顧客固有の Playwright config (共通の playwright.config.ts 以外は除外)
+# 顧客固有の Playwright config (共通の playwright.config.ts と Android Chrome 用以外は除外)
 playwright.*.config.ts
+!playwright.android-web.config.ts
 
 # Android: 未リリースのアプリ本体・顧客固有の config・実行ごとの出力・端末設定の記録
 *.apk
 *.aab
 mobilewright.*.config.ts
 test-results-android/
+test-results-android-web/
+playwright-report-android-web/
 mobilewright-report/
 .android-state/
 

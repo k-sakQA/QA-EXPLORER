@@ -11,6 +11,10 @@
         "MOBILEMCP_DISABLE_TELEMETRY": "1",
         "MOBILEWRIGHT_DISABLE_TELEMETRY": "1"
       }
+    },
+    "playwright-android-web": {
+      "command": "npx",
+      "args": ["@playwright/mcp@0.0.86", "--config", "playwright-mcp.android-web.json"]
     }
   }
 }

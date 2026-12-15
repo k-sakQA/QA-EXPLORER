@@ -14,7 +14,7 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash|mcp__mobile-mcp__mobile_batch_commands",
+        "matcher": "Bash|mcp__mobile-mcp__.*",
         "hooks": [
           {
             "type": "command",
