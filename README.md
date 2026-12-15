@@ -133,6 +133,10 @@ PC に USB でつないだ Android 端末の Chrome に CDP でつなぎ、PC �
 (`npm run test:android-web -- <target-slug>`)。普段使いの Chrome でも、操作は普段のタブ・Cookie と切り離した
 分離コンテキストの中だけで行います。仕組みと準備は [docs/android-web.md](docs/android-web.md) を参照してください。
 
+Android の2つの探索は、`allow-apps=<パッケージ名[:handoff|observe|operate]>,...` を付けると、決済・外部認証などの
+外部アプリへ出て戻る流れも扱えます(指定が無ければ従来どおり)。外部アプリの区間は既定で人が操作し、
+許可した範囲を超える撮影・操作はフックが止めます。設計と実機での確認結果は [docs/app-transition-plan.md](docs/app-transition-plan.md) を参照してください。
+
 **AIテスト実況(Claude Code のみ):**
 ```
 /commentary [target=<target-slug>] [session=<#N | latest>]
@@ -284,6 +288,8 @@ qa-explorer/
    ├─ run-android.mjs                   # Mobilewright を呼ぶ唯一の入口 (npm run test:android など)
    ├─ android-device-state.mjs          # 端末設定の記録と復元
    ├─ android-web.mjs                   # 端末の Chrome につなぐ入口 (npm run android-web:connect / test:android-web)
+   ├─ android-transition.mjs            # 外部アプリへの遷移の許可リスト (allow-apps=) の記録と削除
+   ├─ android-transition-policy.mjs     # 許可リストと前面のアプリから、mobile-mcp の操作を止めるかの判定
    ├─ guard-android.mjs                 # Android まわりの操作を止める・承認を求めるフック
    └─ usage-metrics.mjs                 # 利用状況の集計 (npm run metrics)
 ```

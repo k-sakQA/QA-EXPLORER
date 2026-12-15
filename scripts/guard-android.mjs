@@ -5,12 +5,16 @@
 //    端末を明示する形(`adb -s <端末ID> install ...`)や、環境変数・cd を前に付けた形を取りこぼすため
 // 2. mobile-mcp の mobile_batch_commands: 中に並んだ各ステップのツール名を見る。
 //    batch はほかのツールを中で呼べるので、ツール単位の permission(.claude/settings.json)を素通りしてしまう
+// 3. mobile-mcp のツール全般: その端末にアプリ間遷移の許可リスト(scripts/android-transition.mjs)が記録されていれば、
+//    前面のアプリを adb で読み、許可した関わり方を超える撮影・読み取り・操作を止める(判定は android-transition-policy.mjs)。
+//    記録が無い端末には何もしない(従来どおり、手順書の規則だけで動く)
 //
 // ただし AI が書いたスクリプトの中から adb を呼ぶ経路は、ここからは見えない(docs/android-support-plan.md「制限と、その効き方」)。
 //
 //   deny … 未リリースのアプリをクラウドへ送る経路(mobilecli の直接実行)と、テレメトリ停止を通らない Mobilewright の起動
 //   ask  … アプリの入れ替え・データ消去・再起動など、端末の状態を戻せない操作
 import fs from 'node:fs';
+import { decide, decideBatch, loadSession, readForeground, trackForeground } from './android-transition-policy.mjs';
 
 // コマンドの区切り(; & | 改行)をまたがない範囲で、adb の後ろに続く引数を見る
 const ADB = String.raw`\badb\b[^;&|\n]*`;
@@ -70,14 +74,35 @@ try {
   process.exit(0);
 }
 
+const MOBILE = 'mcp__mobile-mcp__';
+
 // deny を ask より先に評価する(同じ操作に両方当たったら止める方を取る)
 let hit;
-if (input?.tool_name === 'Bash') {
+const tool = input?.tool_name ?? '';
+if (tool === 'Bash') {
   const command = input?.tool_input?.command ?? '';
   hit = RULES.find((r) => r.pattern.test(command));
-} else if (input?.tool_name === 'mcp__mobile-mcp__mobile_batch_commands') {
-  const steps = (input?.tool_input?.steps ?? []).map((s) => s?.name);
-  hit = BATCH_RULES.find((r) => steps.some((n) => r.tools.includes(n)));
+} else if (tool.startsWith(MOBILE)) {
+  const steps = input?.tool_input?.steps ?? [];
+  const isBatch = tool === `${MOBILE}mobile_batch_commands`;
+  if (isBatch) hit = BATCH_RULES.find((r) => steps.some((s) => r.tools.includes(s?.name)));
+  if (!hit) {
+    // バッチの各手順は、個別に device を持てる。違う端末を混ぜたバッチは判定できないので、手順ごとの端末も見る
+    const devices = new Set([input?.tool_input?.device, ...(isBatch ? steps.map((s) => s?.arguments?.device) : [])].filter(Boolean));
+    for (const device of devices) {
+      const session = loadSession(device);
+      if (!session) continue;
+      // 前面の取得(mobile_get_foreground_app)のような止めないツールでも前面を読み、切り替わった時刻を記録に残す
+      const fg = readForeground(device);
+      const stableMs = trackForeground(device, session, fg);
+      const name = tool.slice(MOBILE.length);
+      hit = isBatch ? decideBatch(session, steps, fg, stableMs) : decide(session, name, input?.tool_input, fg, stableMs);
+      if (hit) {
+        hit = { ...hit, reason: `端末 ${device}: ${hit.reason}` };
+        break;
+      }
+    }
+  }
 }
 if (!hit) process.exit(0);
 
