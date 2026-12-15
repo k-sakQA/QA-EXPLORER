@@ -24,7 +24,7 @@ argument-hint: url=<対象URL> intent=<テスト意図> [charter=<test-charters.
 - チャーター駆動では、各イテレーションで `test-charters.md` の「状態」を更新し、
   終了時に**残存リスク**(未確認のまま終了・未実行のチャーターと紐づくリスクID)を必ず報告する
 - 起動時: target-slug 生成 → findings.md/coverage.md 読込(または新規立ち上げ)→
-  viewpoints.md 読込 → 初回スナップショット → セッション計画を session-log.md に記録
+  viewpoints.md 読込 → 初回スナップショット(screen-map.md を参照・更新)→ セッション計画を session-log.md に記録
 - 探索計画を3〜5行で報告したら、**承認を待たずに**イテレーションを開始し、
   終了条件を満たすまで自律的にループする
 - 各イテレーションのチャット報告は3〜5行のみ。詳細はすべて `reports/<target-slug>/` に書く

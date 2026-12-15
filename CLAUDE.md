@@ -22,6 +22,7 @@ Webアプリを「28観点リスト」に沿って自律的に探索テストす
 1. `qa-knowledge/viewpoints.md` — 28観点リスト(読み取り専用)
 2. `qa-knowledge/loop-rules.md` — ナレッジ蓄積ループの正準ルール(テスト実行時は必ず遵守)
 3. `qa-knowledge/targets/<target-slug>/findings.md` — 対象ごとの事実・仮説・検証計画
+   同フォルダの `screen-map.md` は画面の構造と辿り着き方。spec を書く前に該当画面の節だけ読む
    同フォルダの `risk-input.md` / `risk-register.md` / `test-charters.md` は
    リスクベースドテストの前段成果物(`Review-Status: Approved` まで人間のレビュー待ち)
 4. `reports/<target-slug>/` — 過去ログ(同じテストの繰り返しを避ける)

@@ -20,6 +20,7 @@ QAエージェントのプロジェクトです。エージェントはこのプ
 1. `qa-knowledge/viewpoints.md` — 28観点リスト(基本形・不変。必ず参照)
 2. `qa-knowledge/loop-rules.md` — ナレッジ蓄積ループの正準ルール(**必ず遵守**)
 3. `qa-knowledge/targets/<target-slug>/findings.md` — 対象ごとの事実・仮説・検証計画
+   (同フォルダの `screen-map.md` は画面の構造と辿り着き方。spec を書く前に該当画面の節だけ読む)
 4. `qa-knowledge/targets/<target-slug>/derived-viewpoints.md` — 対象固有の派生観点
 5. `reports/<target-slug>/` 配下の過去ログ — 同じテストの繰り返しを避けるため
 6. ユーザーから渡された個別の指示

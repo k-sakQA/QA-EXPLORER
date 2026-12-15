@@ -250,6 +250,7 @@ qa-explorer/
 │        ├─ test-charters.md            # テストチャーター(要人間承認・前段)
 │        ├─ findings.md                 # Finding / Hypothesis / Probe の蓄積
 │        ├─ findings-archive.md         # クローズ済みエントリの退避先
+│        ├─ screen-map.md               # 画面の構造・辿り着き方・安定したセレクタ
 │        ├─ derived-viewpoints.md       # 対象固有の派生観点
 │        └─ test-cases.md               # テストケース一覧(Runner モード用)
 ├─ reports/

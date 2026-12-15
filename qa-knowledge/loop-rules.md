@@ -17,6 +17,7 @@ qa-knowledge/
     test-charters.md             # [前段/任意] テストチャーター(要人間承認)
     findings.md                  # Finding / Hypothesis / Probe の蓄積(核)
     findings-archive.md          # クローズ済みエントリの退避先(肥大化対策)
+    screen-map.md                # 画面の構造・辿り着き方・安定したセレクタ(必要な画面だけ読む)
     derived-viewpoints.md        # 対象固有の派生観点 (DV-YYYYMMDD-NN)
     test-cases.md                # Runner モード用テストケース
 reports/<target-slug>/
@@ -27,6 +28,8 @@ reports/<target-slug>/
 
 新規対象は `qa-knowledge/targets/_template/` と `reports/_template/` の中身を
 それぞれ `<target-slug>/` フォルダへコピーして立ち上げる。
+既存の対象に後から増えたテンプレート(`screen-map.md` など)が無ければ、そのファイルだけ
+`_template/` からコピーする。
 
 ## セッション開始時 (必須)
 
@@ -65,6 +68,15 @@ reports/<target-slug>/
   エージェント個人のメモリではなく `findings.md` の「前提知識 (Context)」節に `C-NN` で書く。
   メモリに置くと、同じ対象を扱う他のメンバーや別の環境のエージェントに届かない。
   個人のメモリに残すのは、対象をまたぐ作業スタイルの好みだけにする
+- **画面の構造** (どう辿り着くか・どのセレクタが安定か・何が出たら描画完了か) は
+  `screen-map.md` に書く。Context は「誤読や事故を防ぐ前提」、screen-map は
+  「画面を操作するための地図」と分ける
+  - spec を書く前・画面を操作する前に、**その画面の節だけ**読む。偵察用の spec を書くのは、
+    screen-map に無い画面か、記述と実物が食い違ったときだけ
+  - 初めての画面に来たら、そのイテレーションのうちに節を足す。記述と実物が違ったら
+    実物を正として上書きし、最終確認を更新する(食い違いそのものが仕様変更の兆しなら
+    Finding にも残す)
+  - スナップショットや DOM を丸ごと貼らない。要るのは次の人が迷わないための要点だけ
 
 ## 障害解析の鉄則 (必須) — 「最後に出たエラー」を原因と即断しない
 
@@ -98,7 +110,8 @@ Playwright がタイムアウト後にテストを強制終了した**結果**�
 ## セッション終了時 (必須)
 
 1. `session-log.md` の Session End Checklist を全てチェック
-2. `findings.md` 全エントリのステータスを最新化
+2. `findings.md` 全エントリのステータスを最新化。
+   このセッションで初めて触った画面・食い違いを見つけた画面が `screen-map.md` に反映済みか確かめる
 3. `coverage.md` の状態欄を最新化
 4. Session Summary に消化観点・検出バグ・新規 Finding/Hypothesis 数・
    Open Hypothesis / Planned Probe の残数を記録
