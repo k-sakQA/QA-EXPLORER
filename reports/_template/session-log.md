@@ -10,9 +10,7 @@ Focus: `<テスト意図>`
 ## Initial Snapshot (初回セッションで記入)
 
 - Entry URL:
-- 主要画面・フォーム:
-- 主な必須項目:
-- 条件付き項目:
+- 主要画面・フォーム: (画面ごとの要素・必須項目・条件付き項目・セレクタは `qa-knowledge/targets/<target-slug>/screen-map.md` に書く。ここは画面名の列挙だけ)
 - 前提となるテストアカウント等:
 
 ---
@@ -37,6 +35,7 @@ Focus: `<テスト意図>`
 ### Session End Checklist
 - [ ] findings.md 全エントリのステータスを最新化した
 - [ ] coverage.md の状態欄を最新化した
+- [ ] 初めて触った画面・記述と食い違った画面を screen-map.md に反映した
 - [ ] findings.md が肥大化していたらアーカイブした (loop-rules.md 参照)
 
 ### Session Summary

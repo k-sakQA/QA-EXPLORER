@@ -44,8 +44,10 @@ model: sonnet
 
 ### Step 3: 対象URLにアクセス
 
-Playwright で初回スナップショットを取得(フォーム要素・ナビゲーション・主要コンテンツ)。
-新規対象の場合は `session-log.md` の "Initial Snapshot" セクションに記録。
+`screen-map.md` の画面一覧に入口の画面があれば、その節を先に読む。
+Playwright で初回スナップショットを取得(フォーム要素・ナビゲーション・主要コンテンツ)し、
+screen-map に無い画面・記述と実物が違う画面があればその場で書き足す(書き方は loop-rules.md)。
+新規対象の場合は `session-log.md` の "Initial Snapshot" に入口と主要画面の名前を記録。
 
 ### Step 4: セッション計画を立てる
 

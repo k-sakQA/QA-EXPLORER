@@ -67,7 +67,9 @@ spec の置き場所 `tests/generated/android/<target-slug>/` も無ければ作
 2. `mobile_list_elements_on_screen` で画面の要素(文言・種類・位置)を読む。必要なら `mobile_take_screenshot` で見た目も見る
 3. 画面に**個人の端末らしさ**(個人の通知・アカウント名・私的なアプリ)が見えたら、探索を始めずに止まって人に確認する。
    端末は今回のテスト専用とは限らず、他の開発中アプリも入っている(下の「対象アプリ以外の画面を撮らない」)
-4. 新規対象なら `session-log.md` の "Initial Snapshot" に、主な画面と要素を記録する
+4. 新規対象なら `session-log.md` の "Initial Snapshot" に主な画面の名前を記録する。
+   画面ごとの要素・testID・入り方は `screen-map.md` に書く(継続セッションなら先に該当画面の節を読む)。
+   書き写すのは対象アプリの画面だけ
 
 ### Step 5: セッション計画を立て、3〜5行で提示する
 
