@@ -80,6 +80,7 @@ const INPUT = [
   'mobile_drag_on_screen',
   'mobile_swipe_on_screen',
   'mobile_type_keys',
+  'mobile_fill_text',
   'mobile_press_button',
 ];
 const APP = ['mobile_launch_app', 'mobile_terminate_app'];

@@ -49,12 +49,12 @@ function readHookInput() {
 const GIT_UPDATE = /\bgit\s+(pull|merge|rebase|checkout|switch|reset|stash\s+pop)\b/;
 
 /**
- * 系列ごとの、既知の脆弱性が修正済みの最低バージョン (2026-11-11 のセキュリティリリース)
- * https://nodejs.org/en/blog/vulnerability/november-2026-security-releases
+ * 系列ごとの、既知の脆弱性が修正済みの最低バージョン (2026-12-07 のセキュリティリリース)
+ * https://nodejs.org/en/blog/vulnerability/december-2026-security-releases
  * 表に無い系列 (奇数版・EOL) は修正版が出ないので判定しない。新しいリリースが出たら更新する
  * (24 系を上げたら、推奨版として書いている .nvmrc も合わせて上げる)
  */
-const NODE_SECURE_MIN = { 22: '22.23.5', 24: '24.22.3', 26: '26.13.1' };
+const NODE_SECURE_MIN = { 22: '22.24.0', 24: '24.24.0', 26: '26.15.0' };
 
 const versionLess = (a, b) => {
   const [x, y] = [a, b].map((v) => v.split('.').map(Number));
@@ -73,8 +73,8 @@ function findPackageDir(name, from) {
 
 /**
  * Web テストが実際に使う playwright-core (@playwright/test → playwright → playwright-core の順にたどる)。
- * node_modules 直下の playwright-core を見ないのは、Mobilewright が Playwright を別の版で完全固定していて、
- * 直下には Mobilewright 用の版が入ることがあるため (Web テストの Chromium と版がずれる)
+ * node_modules 直下の playwright-core を見ないのは、ほかのパッケージが Playwright を別の版で固定していると、
+ * 直下にはそちらの版が入ることがあるため (Web テストの Chromium と版がずれる。Mobilewright 0.0.x がそうだった)
  */
 function webPlaywrightCoreDir() {
   const test = findPackageDir('@playwright/test', ROOT);
