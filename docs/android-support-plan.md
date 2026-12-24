@@ -157,6 +157,7 @@ JDK・Android Studio を入れず、`ANDROID_HOME` も未設定のまま、mobil
   1.61.1 → 1.63.0 に上げて1つにまとめた**(`^1.60.0` の範囲内)。Web のテストは新しい Chromium が要るので、
   pull した人は `npx playwright install chromium` を1回実行する(`check-setup` が知らせる)。
   1.63.0 で既存の Web の spec(観点28)が通ることは確認済み
+  (Mobilewright 1.x では peer dependency(`>=1.63.0`)になり、版の固定は無くなった。Playwright は Web 側の1つだけが入る)
 
 ### 端末側
 

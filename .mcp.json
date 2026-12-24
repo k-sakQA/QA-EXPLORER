@@ -2,7 +2,7 @@
   "mcpServers": {
     "playwright": {
       "command": "npx",
-      "args": ["@playwright/mcp@0.0.86", "--headless"]
+      "args": ["@playwright/mcp@0.0.88", "--headless"]
     },
     "mobile-mcp": {
       "command": "node",
@@ -14,7 +14,7 @@
     },
     "playwright-android-web": {
       "command": "npx",
-      "args": ["@playwright/mcp@0.0.86", "--config", "playwright-mcp.android-web.json"]
+      "args": ["@playwright/mcp@0.0.88", "--config", "playwright-mcp.android-web.json"]
     }
   }
 }
